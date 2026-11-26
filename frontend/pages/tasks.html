@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tasks – TaskFlow</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <nav id="navbar"></nav>
+  <main class="container">
+    <div class="card-head" style="margin-bottom:1rem">
+      <h1>My tasks</h1>
+      <button class="btn btn-accent" id="newTaskBtn" type="button">+ New task</button>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search tasks…" aria-label="Search tasks" />
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <option value="todo">To do</option>
+        <option value="in-progress">In progress</option>
+        <option value="done">Done</option>
+      </select>
+      <select id="priorityFilter" aria-label="Filter by priority">
+        <option value="">All priorities</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <select id="sortSelect" aria-label="Sort">
+        <option value="-createdAt">Newest first</option>
+        <option value="createdAt">Oldest first</option>
+        <option value="dueDate">Due date</option>
+        <option value="title">Title A–Z</option>
+      </select>
+    </div>
+
+    <section id="taskList"></section>
+    <div id="pagination" class="pagination"></div>
+  </main>
+
+  <dialog id="taskDialog">
+    <h2 id="dialogTitle">New task</h2>
+    <form id="taskForm" novalidate>
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" maxlength="100" required />
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="3" maxlength="1000"></textarea>
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="todo">To do</option>
+        <option value="in-progress">In progress</option>
+        <option value="done">Done</option>
+      </select>
+      <label for="priority">Priority</label>
+      <select id="priority" name="priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <label for="dueDate">Due date</label>
+      <input id="dueDate" name="dueDate" type="date" />
+      <p id="formError" class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-light" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn" id="saveBtn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../js/pages/tasks.js"></script>
+</body>
+</html>

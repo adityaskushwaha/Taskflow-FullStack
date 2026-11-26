@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register – TaskFlow</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <main class="auth-box">
+    <h1>Create account</h1>
+    <form id="registerForm" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required />
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+      <label for="password">Password (min 8 characters)</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" required />
+      <label class="checkbox"><input type="checkbox" id="showPass" /> Show password</label>
+      <p id="error" class="form-error" role="alert"></p>
+      <button class="btn btn-block" type="submit">Create account</button>
+    </form>
+    <p>Already registered? <a href="login.html">Login</a></p>
+  </main>
+  <script type="module" src="../js/pages/register.js"></script>
+</body>
+</html>

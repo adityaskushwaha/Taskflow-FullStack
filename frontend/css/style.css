@@ -1,0 +1,70 @@
+:root {
+  --primary: #1f3a5f; --accent: #2e8b57; --danger: #c0392b;
+  --bg: #f6f8fb; --text: #1c2430; --muted: #6b7686; --card: #fff; --border: #d9e0ea;
+  --radius: 10px; --shadow: 0 2px 8px rgba(0,0,0,.08);
+  --space-1: .25rem; --space-2: .5rem; --space-3: 1rem; --space-4: 1.5rem; --space-5: 2.5rem;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; }
+h1, h2, h3 { margin: 0 0 var(--space-3); }
+a { color: var(--primary); }
+
+/* navbar */
+.navbar { background: var(--primary); color: #fff; padding: var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; }
+.navbar a { color: #fff; text-decoration: none; margin-right: var(--space-3); }
+.navbar .brand { font-weight: 700; font-size: 1.2rem; }
+.navbar button { background: transparent; border: 1px solid #fff; color: #fff; padding: .3rem .8rem; border-radius: 6px; cursor: pointer; }
+
+.container { max-width: 900px; margin: 0 auto; padding: var(--space-3); }
+.auth-box { max-width: 400px; margin: var(--space-5) auto; background: var(--card); padding: var(--space-4); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+/* forms */
+label { display: block; font-weight: 600; margin-bottom: var(--space-1); }
+input, select, textarea { width: 100%; padding: .6rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; margin-bottom: var(--space-3); background: #fff; }
+.checkbox { display: flex; align-items: center; gap: var(--space-2); font-weight: 400; margin-bottom: var(--space-3); }
+.checkbox input { width: auto; margin: 0; }
+.form-error { color: var(--danger); margin-bottom: var(--space-3); font-size: .9rem; }
+
+/* buttons */
+.btn { display: inline-block; background: var(--primary); color: #fff; border: 0; padding: .6rem 1.1rem; border-radius: 6px; cursor: pointer; font: inherit; text-decoration: none; }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.btn-block { width: 100%; }
+.btn-accent { background: var(--accent); }
+.btn-danger { background: var(--danger); }
+.btn-light { background: #e8edf4; color: var(--text); }
+.btn-sm { padding: .3rem .7rem; font-size: .85rem; }
+
+/* toolbar + cards */
+.toolbar { display: grid; grid-template-columns: 1fr; gap: var(--space-2); margin-bottom: var(--space-3); }
+.toolbar input, .toolbar select { margin: 0; }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--space-3); margin-bottom: var(--space-3); }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); flex-wrap: wrap; }
+.card h3 { margin: 0; }
+.meta { color: var(--muted); font-size: .85rem; margin: var(--space-2) 0; }
+.actions { display: flex; gap: var(--space-2); }
+.badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .75rem; color: #fff; background: var(--muted); }
+.badge.todo { background: #6b7686; }
+.badge.in-progress { background: #d68910; }
+.badge.done { background: var(--accent); }
+.badge.high { background: var(--danger); }
+.badge.medium { background: #d68910; }
+.badge.low { background: #2e86c1; }
+.loading, .empty, .error { text-align: center; padding: var(--space-4); color: var(--muted); }
+.error { color: var(--danger); }
+.pagination { display: flex; justify-content: center; align-items: center; gap: var(--space-3); margin-top: var(--space-3); flex-wrap: wrap; }
+
+/* dialog */
+dialog { border: 0; border-radius: var(--radius); padding: var(--space-4); width: min(480px, 92vw); box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+dialog::backdrop { background: rgba(0,0,0,.4); }
+.dialog-actions { display: flex; gap: var(--space-2); justify-content: flex-end; }
+
+/* toast */
+#toasts { position: fixed; bottom: 1rem; right: 1rem; display: grid; gap: .5rem; z-index: 99; }
+.toast { background: var(--text); color: #fff; padding: .7rem 1rem; border-radius: 8px; box-shadow: var(--shadow); }
+.toast.success { background: var(--accent); }
+.toast.error { background: var(--danger); }
+
+@media (min-width: 768px) {
+  .toolbar { grid-template-columns: 2fr 1fr 1fr 1fr; }
+}
